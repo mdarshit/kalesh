@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kalesh style: Comic, dark</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@500;600&family=Space+Grotesk:wght@600;700&family=Rozha+One&family=Eczar:wght@700;800&family=Poppins:wght@600;700&family=Laila:wght@600;700&family=Kalam:wght@700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #15141A; font-family: Inter, system-ui, sans-serif">
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+    <div style="position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1.4px, rgba(0,0,0,0) 1.9px); background-size: 12px 12px"></div>
+    <svg viewBox="0 0 1440 900" width="1440" height="900" style="position: absolute; left: 0; top: 0"><polygon points="1400,660 1433,736 1500,687 1491,769 1573,760 1524,827 1600,860 1524,893 1573,960 1491,951 1500,1033 1433,984 1400,1060 1367,984 1300,1033 1309,951 1227,960 1276,893 1200,860 1276,827 1227,760 1309,769 1300,687 1367,736" fill="#FFD12E" stroke="#F4F4F6" stroke-width="5" stroke-linejoin="round"></polygon><polygon points="92,142 103,166 126,153 121,179 147,182 128,200 147,218 121,221 126,247 103,234 92,258 81,234 58,247 63,221 37,218 56,200 37,182 63,179 58,153 81,166" fill="#FF4B4B" stroke="#F4F4F6" stroke-width="4" stroke-linejoin="round"></polygon><path d="M60 600 L150 640 M50 640 L140 670 M70 680 L150 700" stroke="#F4F4F6" stroke-width="4" stroke-linecap="round"></path></svg>
+  </div>
+  <div style="position: absolute; left: 210px; top: 196px; width: 1020px; height: 420px; box-sizing: border-box; border-radius: 36px; border: 5px solid #F4F4F6; background: radial-gradient(circle, rgba(255,255,255,0.06) 1.3px, rgba(0,0,0,0) 1.7px) 0 0 / 10px 10px, #1E1D24">
+
+  </div>
+  <svg aria-hidden="true" viewBox="0 0 1440 900" width="1440" height="900" style="position: absolute; left: 0; top: 0; pointer-events: none">
+    <path d="M520 323 A240 150 0 0 1 920 323" fill="none" stroke="rgba(244,244,246,0.6)" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"></path>
+    <path d="M916 307 L920 323 L904 320" fill="none" stroke="rgba(244,244,246,0.6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M920 489 A240 150 0 0 1 520 489" fill="none" stroke="rgba(244,244,246,0.6)" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"></path>
+    <path d="M524 505 L520 489 L536 492" fill="none" stroke="rgba(244,244,246,0.6)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  <sc-for list="{{seats}}" as="s" hint-placeholder-count="3">
+    <div style="position: absolute; left: {{s.fx}}px; top: {{s.fy}}px; width: 0; height: 0; transform: rotate({{s.fanRot}}deg)">
+      <sc-for list="{{s.fan}}" as="f" hint-placeholder-count="5">
+        <div style="position: absolute; left: -23px; top: -69px; width: 46px; height: 69px; transform: rotate({{f.rot}}deg); transform-origin: 50% 100%"><dc-import name="Card" theme="{{f.theme}}" trim="{{f.trim}}" faces="{{f.faces}}" face="back" w="46" hint-size="46px,69px"></dc-import></div>
+      </sc-for>
+    </div>
+    <div style="position: absolute; left: {{s.ax}}px; top: {{s.ay}}px; width: 76px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <span style="padding: 3px 12px; border-radius: 999px; background: #15141A; color: #F4F4F6; font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; border: 2.5px solid #F4F4F6">{{s.name}}</span>
+      <div style="position: relative; width: 76px; height: 76px">
+        <div style="position: absolute; inset: 0; box-sizing: border-box; border-radius: {{s.avR}}; background: {{s.avBg}}; border: {{s.avBw}}px solid {{s.avBc}}; box-shadow: {{s.avShadow}}; clip-path: {{s.avClip}}; display: flex; align-items: center; justify-content: center; padding-top: {{s.facePad}}px">
+          <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="13" cy="17" r="5" fill="{{s.eye}}"></circle><circle cx="27" cy="17" r="5" fill="{{s.eye}}"></circle><circle cx="{{s.px1}}" cy="{{s.py}}" r="2.4" fill="{{s.pupil}}"></circle><circle cx="{{s.px2}}" cy="{{s.py}}" r="2.4" fill="{{s.pupil}}"></circle><path d="{{s.mouth}}" fill="none" stroke="{{s.mouthC}}" stroke-width="2.6" stroke-linecap="round"></path></svg>
+        </div>
+        <span style="position: absolute; right: -6px; bottom: -4px; min-width: 28px; height: 28px; border-radius: 14px; background: #F4F4F6; color: #15141A; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.3)">{{s.count}}</span>
+      </div>
+    </div>
+  </sc-for>
+  <div style="position: absolute; left: 584px; top: 318px; width: 124px; height: 185px">
+    <div style="position: absolute; left: 6px; top: 8px"><dc-import name="Card" theme="{{theme}}" trim="{{trim}}" faces="{{faces}}" face="back" w="118" hint-size="118px,177px"></dc-import></div>
+    <div style="position: absolute; left: 3px; top: 4px"><dc-import name="Card" theme="{{theme}}" trim="{{trim}}" faces="{{faces}}" face="back" w="118" hint-size="118px,177px"></dc-import></div>
+    <div style="position: absolute; left: 0; top: 0"><dc-import name="Card" theme="{{theme}}" trim="{{trim}}" faces="{{faces}}" face="back" w="118" hint-size="118px,177px"></dc-import></div>
+    <span style="position: absolute; left: 34px; top: 172px; width: 52px; text-align: center; padding: 3px 0; border-radius: 999px; background: #15141A; color: #F4F4F6; font-size: 13px; font-weight: 600; border: 1px solid #F4F4F6">64</span>
+  </div>
+  <div style="position: absolute; left: 738px; top: 318px; width: 118px; height: 177px">
+    <div style="position: absolute; left: 0; top: 0; transform: rotate(-10deg)"><dc-import name="Card" theme="{{theme}}" trim="{{trim}}" faces="{{faces}}" color="blue" face="7" w="118" hint-size="118px,177px"></dc-import></div>
+    <div style="position: absolute; left: 0; top: 0; transform: rotate(8deg)"><dc-import name="Card" theme="{{theme}}" trim="{{trim}}" faces="{{faces}}" color="yellow" face="3" w="118" hint-size="118px,177px"></dc-import></div>
+    <div style="position: absolute; left: 0; top: 0; transform: rotate(-2deg)"><dc-import name="Card" theme="{{theme}}" trim="{{trim}}" faces="{{faces}}" color="green" face="7" w="118" hint-size="118px,177px"></dc-import></div>
+  </div>
+  <div style="position: absolute; left: 28px; right: 28px; top: 20px; display: flex; justify-content: space-between; align-items: center">
+    <span style="font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 1; color: #FFD12E; text-shadow: none">Kalesh</span>
+    <div style="display: flex; gap: 8px">
+      <button type="button" style="height: 44px; padding: 0 18px; border-radius: 14px; border: 3px solid #F4F4F6; background: #15141A; box-shadow: none; color: #F4F4F6; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer">Log</button>
+      <button type="button" style="height: 44px; padding: 0 18px; border-radius: 14px; border: 3px solid #F4F4F6; background: #15141A; box-shadow: none; color: #F4F4F6; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer">Sound</button>
+      <button type="button" style="height: 44px; padding: 0 20px; border-radius: 14px; border: 0; background: #F4F4F6; color: #15141A; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer">Leave</button>
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; top: 622px; display: flex; justify-content: center; align-items: center; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 20px 0 7px; border-radius: 14px; background: #FFD12E; color: #111114; border: 3px solid #F4F4F6; font-weight: 600; font-size: 16px">
+      <span style="width: 30px; height: 30px; border-radius: 50%; background: conic-gradient(#111114 0 72%, rgba(128,128,128,0.25) 0); display: flex; align-items: center; justify-content: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFD12E; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">22</span></span>
+      <span>Your turn</span>
+    </div>
+    <button type="button" style="height: 44px; padding: 0 24px; border-radius: 14px; border: 3px solid #F4F4F6; background: #15141A; box-shadow: none; color: #F4F4F6; font: 600 16px Inter, system-ui, sans-serif; cursor: pointer">Draw</button>
+  </div>
+  <sc-for list="{{hand}}" as="c" hint-placeholder-count="8">
+    <div style="position: absolute; left: {{c.x}}px; top: {{c.y}}px; width: 118px; height: 177px; border-radius: 13px; transform: rotate({{c.rot}}deg); transform-origin: 50% 150%; box-shadow: {{c.glow}}"><dc-import name="Card" theme="{{c.theme}}" trim="{{c.trim}}" faces="{{c.faces}}" color="{{c.color}}" face="{{c.face}}" w="118" hint-size="118px,177px"></dc-import></div>
+  </sc-for>
+  <div style="position: absolute; left: 28px; bottom: 28px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 14px; background: #15141A; box-shadow: none; color: #F4F4F6; border: 3px solid #F4F4F6; font-size: 14px; font-weight: 500">
+    <span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5FA2"></span>
+    <span>Pinky played Green 7</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cards":{"editor":"enum","options":["neon","colourful"],"default":"colourful"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = 'dark';
+    const trim = 'comic';
+    const faces = (this.props.cards ?? 'colourful') === 'colourful' ? 'colour' : 'mono';
+    const spec = [['red', '7', 1], ['yellow', '2', 0], ['green', 'skip', 1], ['blue', '9', 0], ['red', 'wild', 1], ['red', 'draw2', 0], ['red', 'wild4', 1], ['yellow', 'reverse', 0]];
+    const n = spec.length;
+    const hand = spec.map(([color, face, ok], i) => {
+      const k = i - (n - 1) / 2;
+      return { theme, trim, faces, color, face, x: Math.round(339 + i * 92), y: Math.round(694 + k * k * 2.2 - (ok ? 20 : 0)), rot: Math.round(k * 32) / 10, glow: ok ? '0 0 0 4px #FFD12E' : 'none' };
+    });
+    const fan = (count) => {
+      const m = Math.min(count, 6);
+      return Array.from({ length: m }, (_, i) => ({ theme, trim, faces, rot: Math.round((i - (m - 1) / 2) * 11) }));
+    };
+    const av = (hue) => ({ avR: '50%', avBg: hue, avBw: 3, avBc: '#F4F4F6', avShadow: 'none', avClip: 'none', facePad: 0, eye: '#FFFFFF', pupil: '#111114', mouthC: '#111114' });
+    const seat = (base, i) => Object.assign(base, av(base.hue, i));
+    const seats = [
+      seat({ name: 'Pinky', hue: '#FF5FA2', count: 5, ax: 92, ay: 330, fx: 156, fy: 404, fanRot: 90, px1: 15, px2: 29, py: 17, mouth: 'M13 27 Q20 32 27 27', fan: fan(5) }, 0),
+      seat({ name: 'Golu', hue: '#A47BFF', count: 7, ax: 682, ay: 58, fx: 720, fy: 150, fanRot: 180, px1: 13, px2: 27, py: 19, mouth: 'M17.5 27.5 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0', fan: fan(7) }, 1),
+      seat({ name: 'Chintu', hue: '#FF9142', count: 3, ax: 1272, ay: 330, fx: 1284, fy: 404, fanRot: -90, px1: 11, px2: 25, py: 17, mouth: 'M14 28 Q22 30 27 25', fan: fan(3) }, 2)
+    ];
+    return { theme, trim, faces, hand, seats };
+  }
+}
+</script>
+</body>
+</html>

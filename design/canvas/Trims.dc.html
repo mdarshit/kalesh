@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kalesh card trims</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2076px; box-sizing: border-box; padding: 48px; background: #1B1C21; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
+  <h1 style="margin: 0 0 8px; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; color: #F3F3F5">Each style's cards</h1>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Neon Line</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="neon" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="neon" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Flat Mono</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="flat" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="flat" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Bauhaus</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="geo" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="geo" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Paper Cut</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="paper" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="paper" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Comic</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="comic" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="comic" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Soft Clay</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="clay" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="clay" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Truck Art</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="truck" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="truck" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Block Print</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="block" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="block" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Kolam</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="kolam" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="kolam" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Jaali</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="jaali" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="jaali" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 20px">
+    <div style="width: 150px; flex-shrink: 0; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #F3F3F5">Warli</div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #050506">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="dark" trim="warli" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; padding: 18px 20px; border-radius: 16px; background: #F2F2F0">
+      <sc-for list="{{cards}}" as="card" hint-placeholder-count="6">
+        <dc-import name="Card" theme="light" trim="warli" faces="{{faces}}" color="{{card.color}}" face="{{card.face}}" w="84" hint-size="84px,126px"></dc-import>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cards":{"editor":"enum","options":["colourful","neon"],"default":"colourful"},"$preview":{"width":1440,"height":2076}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const set = [['red', '7'], ['yellow', '2'], ['green', 'skip'], ['blue', 'draw2'], ['red', 'wild4'], ['red', 'back']];
+    const faces = (this.props.cards ?? 'colourful') === 'neon' ? 'mono' : 'colour';
+    return { faces, cards: set.map(([color, face]) => ({ color, face })) };
+  }
+}
+</script>
+</body>
+</html>

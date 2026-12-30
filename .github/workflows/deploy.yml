@@ -1,0 +1,66 @@
+# Runs when a pull request is merged: checks, then a new image, then the live site.
+# GitHub has no login to the server. The server looks for a new `live` image every minute, starts it, and goes back to
+# the previous version by itself if the new one does not become healthy.
+name: Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish the image
+    needs: checks
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/mdarshit/kalesh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: >-
+          docker build --build-arg COMMIT="$GITHUB_SHA"
+          --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:live" .
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:live"
+
+  live:
+    name: Wait for the live site
+    needs: publish
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    environment:
+      name: live
+      url: https://games.mdarshit.dev
+    steps:
+      - run: |
+          while [ "$SECONDS" -lt 360 ]; do
+            if [ "$(curl -fsS -m 8 https://games.mdarshit.dev/version || true)" = "$GITHUB_SHA" ]; then
+              echo "Live: $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The server did not switch to this version. It kept or restored the previous one."
+          exit 1

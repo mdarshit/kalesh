@@ -1,0 +1,33 @@
+{
+  "name": "kalesh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "tsc --noEmit && node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"tests/unit/**/*.test.ts\"",
+    "sim": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/sim.ts",
+    "dev:server": "node --watch --experimental-strip-types --disable-warning=ExperimentalWarning src/server/main.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/server/main.ts",
+    "e2e": "node tests/e2e/run.mjs",
+    "e2e:setup": "node tools/setup-e2e.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

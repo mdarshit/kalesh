@@ -1,0 +1,22 @@
+# Kalesh in one container, on this machine only: http://localhost:3210. Rooms live in the volume.
+# Settings come from the environment or a .env file:
+#   TAG          image tag to run (kalesh:<tag>), latest by default
+#   ORIGINS      the address players open, when it is not localhost (comma-separated for several)
+#   TRUST_PROXY  1 only behind a proxy that sets X-Forwarded-For itself
+name: kalesh
+services:
+  app:
+    image: kalesh:${TAG:-latest}
+    ports:
+      - "127.0.0.1:3210:3000"
+    environment:
+      DB_PATH: /data/kalesh.db
+      ORIGINS: ${ORIGINS:-http://localhost:3210}
+      TRUST_PROXY: "${TRUST_PROXY:-0}"
+    volumes:
+      - kalesh-data:/data
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+volumes:
+  kalesh-data:

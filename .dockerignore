@@ -1,0 +1,14 @@
+node_modules
+dist/e2e
+data
+test-results
+.e2e
+.git
+.superpowers
+design
+docs
+tests
+tools
+*.db
+*.db-*
+.env

@@ -1,0 +1,109 @@
+# The checks every pull request must pass. deploy.yml runs the same ones on main before a release.
+# Pull request code runs only here, on GitHub's machines, with read access and no secrets.
+name: Checks
+on:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Types and unit tests
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+
+  image:
+    name: Image builds and starts
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: docker build --build-arg COMMIT="$GITHUB_SHA" -t kalesh:check .
+      - name: Start it and ask for its version
+        run: |
+          docker run -d --name check -p 127.0.0.1:3000:3000 kalesh:check
+          for _ in $(seq 60); do
+            if [ "$(curl -fs http://127.0.0.1:3000/healthz)" = ok ]; then break; fi
+            sleep 0.5
+          done
+          version=$(curl -fs http://127.0.0.1:3000/version || true)
+          if [ "$version" != "$GITHUB_SHA" ]; then
+            echo "::error::The image did not start, or it answered '$version' on /version."
+            docker logs check
+            exit 1
+          fi
+
+  list:
+    name: Find the browser tests
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - id: names
+        run: |
+          names=$(node tests/e2e/run.mjs --list)
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    name: Browser test (${{ matrix.test }})
+    needs: list
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.list.outputs.names) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run e2e:setup -- --with-deps
+      # fx measures frame timing, which shared machines disturb: it reports but does not block.
+      - continue-on-error: ${{ matrix.test == 'fx' }}
+        env:
+          TEST: ${{ matrix.test }}
+        run: npm run e2e -- "$TEST"
+
+  all:
+    # The rule on main requires a check with exactly this name.
+    name: All checks
+    if: always()
+    needs: [unit, image, list, e2e]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then exit 1; fi
+          done
