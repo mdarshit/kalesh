@@ -3,9 +3,10 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const PLAYWRIGHT = 'playwright-core@1.62.1';
-const dir = join(new URL('..', import.meta.url).pathname, '.e2e');
+const dir = join(fileURLToPath(new URL('..', import.meta.url)), '.e2e');
 
 function run(cmd, args, env = {}) {
   const r = spawnSync(cmd, args, { stdio: 'inherit', env: { ...process.env, ...env } });

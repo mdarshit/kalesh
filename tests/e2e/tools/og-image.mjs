@@ -2,9 +2,10 @@
 // public/apple-touch-icon.png (180x180, from public/icon.svg without its rounded corners). Run: node tests/e2e/tools/og-image.mjs
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { build, launch, serve } from '../lib.mjs';
 
-const PUBLIC = new URL('../../../public/', import.meta.url).pathname;
+const PUBLIC = fileURLToPath(new URL('../../../public/', import.meta.url));
 if (!process.argv.includes('--no-build')) await build();
 const server = await serve();
 const browser = await launch();
